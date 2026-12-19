@@ -141,7 +141,10 @@ export function EnquiryForm({
     >
       <div className="form-intro">
         <p className="eyebrow">Let’s start with what you know</p>
-        <h2 id="enquiry-title">{categoryLabels[category]} enquiry</h2>
+        <h2 id="enquiry-title">
+          {categoryLabels[category]}
+          {category === 'general' ? '' : ' enquiry'}
+        </h2>
         <p>
           No technical measurements needed to begin. Required fields are marked
           with an asterisk.
@@ -266,72 +269,91 @@ export function EnquiryForm({
                 ))}
               </div>
             </fieldset>
-            <fieldset disabled={pending} key={category}>
-              <legend>
-                About your {category === 'aviation' ? 'journey' : 'project'}{' '}
-                <span>(optional)</span>
-              </legend>
-              <div className="form-grid">
-                {fields[category].map((f) => {
-                  const name = `details.${f.key}`;
-                  return (
-                    <div
-                      key={name}
-                      className={`field ${f.kind === 'checkbox' ? 'full checkbox-field' : ''}`}
-                    >
-                      {f.kind === 'checkbox' ? (
-                        <label>
-                          <input {...inputProps(name)} type="checkbox" />
-                          {f.label}
-                        </label>
-                      ) : (
-                        <>
-                          <label htmlFor={name}>{f.label}</label>
-                          {f.kind === 'select' ? (
-                            <select
-                              {...inputProps(name)}
-                              defaultValue={
-                                f.key === 'sector'
-                                  ? prefill.sector
-                                  : f.key === 'focus'
-                                    ? prefill.focus
-                                    : ''
-                              }
-                            >
-                              <option value="">Select if known</option>
-                              {f.options?.map((o) => (
-                                <option value={o} key={o}>
-                                  {f.key === 'sector'
-                                    ? sectors.find((s) => s.slug === o)?.title
-                                    : o}
-                                </option>
-                              ))}
-                            </select>
-                          ) : (
-                            <input
-                              {...inputProps(name)}
-                              type={f.kind === 'number' ? 'number' : 'text'}
-                              maxLength={400}
-                              min={
-                                f.kind === 'number'
-                                  ? f.integer
-                                    ? 1
-                                    : 0.001
-                                  : undefined
-                              }
-                              max={f.max ?? 10000000}
-                              step={f.integer ? 1 : 'any'}
-                            />
-                          )}
-                        </>
-                      )}
-                      {f.hint && <small>{f.hint}</small>}
-                      {fieldError(name)}
-                    </div>
-                  );
-                })}
-              </div>
-            </fieldset>
+            <details
+              className="optional-details"
+              key={category}
+              open={
+                category === 'aviation' ||
+                category === 'general' ||
+                !!prefill.sector ||
+                !!prefill.focus ||
+                Object.keys(errors).some((key) => key.startsWith('details.'))
+              }
+            >
+              <summary>
+                Add{' '}
+                {category === 'aviation'
+                  ? 'travel details and sharing preference'
+                  : 'project details'}{' '}
+                (optional)
+              </summary>
+              <fieldset disabled={pending}>
+                <legend>
+                  About your {category === 'aviation' ? 'journey' : 'project'}{' '}
+                  <span>(optional)</span>
+                </legend>
+                <div className="form-grid">
+                  {fields[category].map((f) => {
+                    const name = `details.${f.key}`;
+                    return (
+                      <div
+                        key={name}
+                        className={`field ${f.kind === 'checkbox' ? 'full checkbox-field' : ''}`}
+                      >
+                        {f.kind === 'checkbox' ? (
+                          <label>
+                            <input {...inputProps(name)} type="checkbox" />
+                            {f.label}
+                          </label>
+                        ) : (
+                          <>
+                            <label htmlFor={name}>{f.label}</label>
+                            {f.kind === 'select' ? (
+                              <select
+                                {...inputProps(name)}
+                                defaultValue={
+                                  f.key === 'sector'
+                                    ? prefill.sector
+                                    : f.key === 'focus'
+                                      ? prefill.focus
+                                      : ''
+                                }
+                              >
+                                <option value="">Select if known</option>
+                                {f.options?.map((o) => (
+                                  <option value={o} key={o}>
+                                    {f.key === 'sector'
+                                      ? sectors.find((s) => s.slug === o)?.title
+                                      : o}
+                                  </option>
+                                ))}
+                              </select>
+                            ) : (
+                              <input
+                                {...inputProps(name)}
+                                type={f.kind === 'number' ? 'number' : 'text'}
+                                maxLength={400}
+                                min={
+                                  f.kind === 'number'
+                                    ? f.integer
+                                      ? 1
+                                      : 0.001
+                                    : undefined
+                                }
+                                max={f.max ?? 10000000}
+                                step={f.integer ? 1 : 'any'}
+                              />
+                            )}
+                          </>
+                        )}
+                        {f.hint && <small>{f.hint}</small>}
+                        {fieldError(name)}
+                      </div>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </details>
             <div className="field">
               <label htmlFor="message">Your request *</label>
               <textarea

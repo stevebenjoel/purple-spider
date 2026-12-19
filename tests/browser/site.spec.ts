@@ -232,6 +232,7 @@ test('rice categories, sector selection and stale field removal', async ({
   await page.goto('/contact?type=partnership&sector=mining');
   await expect(page.locator('[name="details.sector"]')).toHaveValue('mining');
   await page.locator('#category').selectOption('estate');
+  await page.locator('.optional-details summary').click();
   await expect(page.locator('[name="details.sector"]')).toHaveCount(0);
   await expect(page.locator('[name="details.estateName"]')).toBeVisible();
 });
