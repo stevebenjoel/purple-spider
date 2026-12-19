@@ -1,0 +1,25 @@
+name: Build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Verify production container
+        run: |
+          docker build -t purple-spider:ci .
+          docker run -d --name purple-spider -p 127.0.0.1:8080:8080 purple-spider:ci
+          trap 'docker logs purple-spider; docker rm -f purple-spider' EXIT
+          curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/health
+          curl --fail http://127.0.0.1:8080/ | grep -q 'id="root"'
+          curl --fail http://127.0.0.1:8080/example-route | grep -q 'id="root"'
