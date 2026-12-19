@@ -1,20 +1,24 @@
 # Asset register
 
-All photography is downloaded locally from Pexels, with responsive image optimisation through Next.js. Source files are resized to 1,800 pixels wide and JPEG-compressed; no AI-generated imagery is used. Stock images illustrate business areas and do not represent Purple Spider facilities, assets, aircraft or staff. Image captions identify illustrative photography.
+Stock photography is downloaded locally from Pexels, with responsive image optimisation through Next.js. Stock source files are resized to 1,800 pixels wide and JPEG-compressed. The CNG truck is an original AI-generated illustration, requested by the owner, replacing the generic freight-truck photograph. Image captions and alt text identify illustrative imagery.
 
 ## Free stock photography
 
 Verified 19 December 2026. The [Pexels licence](https://www.pexels.com/license/) permits free commercial website use and modification without mandatory attribution. It does not permit implied endorsement, resale of unaltered photographs, or use as a trademark. The credits below preserve provenance. No stock image is used as the company logo.
 
-| Local file                           | Photographer and source                                                                                                                          | Use                                                                                                             |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `public/images/fleet-road.jpg`       | [Sergei Skrynnik — white truck on the road](https://www.pexels.com/photo/photo-of-a-white-truck-on-the-road-11053644/)                           | Fleet hero and project imagery; illustrates transport, not a CNG-powered vehicle or a Nigerian operating route. |
-| `public/images/estate.jpg`           | [Gustavo Galeano Maz — exterior of a modern villa](https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/)                            | Estate energy hero; illustrative residential power needs.                                                       |
-| `public/images/estate-community.jpg` | [Tom Fisk — aerial residential area](https://www.pexels.com/photo/aerial-view-of-residential-area-7339343/)                                      | Community and estate planning; photographed in Indonesia, not presented as a Nigerian company project.          |
-| `public/images/aviation.jpg`         | [Joerg Mangelsen — private jet at sunset](https://www.pexels.com/photo/private-jet-at-sunset-on-runway-28772726/)                                | Aviation concierge; no aircraft ownership or operator affiliation implied.                                      |
-| `public/images/rice.jpg`             | [Pixabay — rice grain](https://www.pexels.com/photo/rice-grain-164504/)                                                                          | Rice supply and harvest imagery; no mill ownership claim.                                                       |
-| `public/images/partnership.jpg`      | [Harrun Muhammad — engineers discussing construction plans](https://www.pexels.com/photo/team-of-engineers-discuss-construction-plans-37198884/) | Partnerships and project overview; stock subjects in Abuja, not company staff or endorsers.                     |
-| `public/images/lagos.jpg`            | [FERA — Lagos skyline at sunset](https://www.pexels.com/photo/skyline-of-lagos-at-sunset-captured-from-water-36602313/)                          | Nigerian context for about and business pages; not an office-location claim.                                    |
+| Local file                           | Photographer and source                                                                                                                          | Use                                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `public/images/fleet-road.jpg`       | [Sergei Skrynnik — white truck on the road](https://www.pexels.com/photo/photo-of-a-white-truck-on-the-road-11053644/)                           | Retained previous image; replaced by the original CNG tube-trailer illustration.                       |
+| `public/images/estate.jpg`           | [Gustavo Galeano Maz — exterior of a modern villa](https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/)                            | Estate energy hero; illustrative residential power needs.                                              |
+| `public/images/estate-community.jpg` | [Tom Fisk — aerial residential area](https://www.pexels.com/photo/aerial-view-of-residential-area-7339343/)                                      | Community and estate planning; photographed in Indonesia, not presented as a Nigerian company project. |
+| `public/images/aviation.jpg`         | [Joerg Mangelsen — private jet at sunset](https://www.pexels.com/photo/private-jet-at-sunset-on-runway-28772726/)                                | Aviation concierge; no aircraft ownership or operator affiliation implied.                             |
+| `public/images/rice.jpg`             | [Pixabay — rice grain](https://www.pexels.com/photo/rice-grain-164504/)                                                                          | Rice supply and harvest imagery; no mill ownership claim.                                              |
+| `public/images/partnership.jpg`      | [Harrun Muhammad — engineers discussing construction plans](https://www.pexels.com/photo/team-of-engineers-discuss-construction-plans-37198884/) | Partnerships and project overview; stock subjects in Abuja, not company staff or endorsers.            |
+| `public/images/lagos.jpg`            | [FERA — Lagos skyline at sunset](https://www.pexels.com/photo/skyline-of-lagos-at-sunset-captured-from-water-36602313/)                          | Nigerian context for about and business pages; not an office-location claim.                           |
+
+## Original CNG truck illustration
+
+`public/images/cng-tube-trailer.png` is an original AI-generated illustration created with the built-in image generation tool at the owner’s request. It shows long cylinder tubes on an open-frame CNG virtual-pipeline trailer. See [generation provenance and full prompt](CNG-IMAGE.md).
 
 ## Original assets and typography
 

@@ -29,8 +29,8 @@ export function Actions({
 }
 const photographs = {
   fleet: {
-    src: '/images/fleet-road.jpg',
-    alt: 'A commercial truck travelling along a road at dusk',
+    src: '/images/cng-tube-trailer.png',
+    alt: 'AI-generated illustration of a CNG virtual-pipeline truck carrying stacked long cylinder tubes in an open-frame trailer',
   },
   estate: {
     src: '/images/estate.jpg',
@@ -219,7 +219,11 @@ export function PageView({
         ) : pagePhotos[page.path] ? (
           <figure className="page-photo">
             <Photo name={pagePhotos[page.path]} priority />
-            <figcaption>Illustrative stock photography</figcaption>
+            <figcaption>
+              {pagePhotos[page.path] === 'fleet'
+                ? 'AI-generated CNG truck illustration'
+                : 'Illustrative stock photography'}
+            </figcaption>
           </figure>
         ) : null}
       </section>

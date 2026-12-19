@@ -964,7 +964,7 @@ textarea:focus-visible,
   object-fit: cover;
 }
 .stock-photo.photo-fleet {
-  object-position: 50% 77%;
+  object-position: 50% 55%;
 }
 .stock-photo.photo-lagos {
   object-position: 50% 65%;
@@ -1455,5 +1455,10 @@ textarea:focus-visible,
   }
   .footer-bottom {
     font-size: 0.875rem;
+  }
+}
+@media (max-width: 600px) {
+  .paired-scene .photo-fleet {
+    object-position: 85% 50%;
   }
 }
