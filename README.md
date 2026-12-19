@@ -1,51 +1,47 @@
-# Purple Spider
+# Purple Spider Conglomerate
 
-Website starter: React, TypeScript and Vite, with the Appwrite browser SDK and a Coolify-compatible production Docker image. Website design and product features are intentionally deferred until the first brief.
+Corporate website for Purple Spider Company Limited. Fleet CNG and estate energy lead equally; aviation concierge, rice milling and seven wider business areas follow. This replaces the original minimal Vite starter with Next.js App Router because the website needs server-rendered content and a server-only enquiry endpoint.
 
-## Local development
+## Develop and verify
 
-Use Node.js 24 and npm.
+Node 24, npm, pinned dependencies and committed lockfile. No Appwrite credentials are needed to build or read the site.
 
 ```sh
 npm ci
 npm run dev
-```
-
-Open the local URL printed by Vite. No backend credentials are needed for the placeholder page.
-
-```sh
 npm run check
-npm run preview
+npx playwright install chromium
+npm run test:browser
 ```
 
-`check` checks TypeScript and produces the production build. `preview` serves that build locally; it is not the production server.
+`check` runs formatting, lint, strict types, isolated tests and production build. Browser tests use the production server and synthetic request interception only inside the test runner; the application has no mock or local-storage persistence fallback. Unconfigured submissions return 503. Use `npm run format` after changes. Screenshots go to ignored `.qa`, browser reports to ignored `playwright-report`.
 
-## Appwrite connection (deferred)
+## Routes
 
-The SDK is prepared in `src/lib/appwrite.ts`. Call `getAppwrite()` from a feature that needs account, tables or storage access. It gives a clear error until configured and makes no connection on startup.
+`/`, `/projects`, `/energy`, `/energy/fleets`, `/energy/estates`, `/aviation-concierge`, `/rice-mill`, `/businesses`, `/about`, `/partnerships`, `/contact`, `/privacy`; plus POST `/api/enquiries`, GET `/api/health`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, and a useful 404. Direct page loads are supported. Contact accepts only allowlisted category/sector query values; private inputs never enter URLs.
 
-When ready, choose an Appwrite Cloud or self-hosted project and copy `.env.example` to `.env.local`. Set the project's API endpoint (including `/v1`) and project ID. Register `localhost` as a web platform for development and the final website hostname for production. Restart Vite after editing local environment values.
+## Structure
 
-All `VITE_` values are public. Never put Appwrite API keys in them. Any future privileged operations must run in an Appwrite Function or a separate server environment. Tables, buckets, permissions, authentication flows and business logic will be defined from the website requirements.
+- `src/lib/content.ts`: approved copy, project state, navigation, metadata, category names and verified contact fields.
+- `src/lib/fields.ts`, `validation.ts`: shared conditional fields and strict discriminated server validation.
+- `src/components`: responsive layout, editorial pages and accessible form interactions.
+- `src/server`: configuration, Appwrite adapter, durable submission/idempotency, distributed limiter and schema definitions.
+- `scripts`: idempotent setup, limiter cleanup, private configuration check and opt-in isolated live verification.
+- `tests`: schema/service/editorial regression tests and browser/accessibility coverage.
+- `public`: original SVG scenes and locally hosted licensed fonts. No private launch notes live here.
 
-## Coolify deployment (deferred)
+The website is server rendered with per-request CSP nonces; marketing pages require no Appwrite call. Public environment values and secrets are not compiled into browser bundles. Runtime `SITE_URL` controls canonical URLs; indexing is off unless explicitly enabled. Notifications, analytics, payments, accounts and a public dashboard are deliberately absent.
 
-1. Connect `https://github.com/stevebenjoel/purple-spider` to your Coolify instance and select the branch containing this starter.
-2. Choose the Dockerfile build strategy, repository root as the base directory, and `Dockerfile` as the Dockerfile path.
-3. Set the exposed internal port to `8080`. The image runs Nginx as a non-root user and serves client-side routes through `index.html`.
-4. Configure the two public Appwrite values as build variables matching the Dockerfile arguments. They are embedded at build time: changing runtime variables alone will not update the website; rebuild it.
-5. Use `GET /health` on port `8080` for the health check. This checks the web server, not Appwrite connectivity.
-6. At launch, connect the final domain in Coolify, apply its DNS instructions, verify HTTPS, and register the hostname in Appwrite. Remove the starter's `noindex` meta tag when public indexing is wanted.
+## Backend and hosting
 
-No server, hosting account, Appwrite project, DNS record or live deployment is provisioned by these files. Those account-specific details are deferred to domain setup. Appwrite can be hosted independently; this Dockerfile hosts the frontend only.
-
-Optional production-container verification on a machine with Docker:
+Copy `.env.example` to `.env.local` for local configuration. Keep secrets outside Git. Read [Appwrite setup](docs/APPWRITE.md), [staff guide](docs/STAFF.md), [deployment](DEPLOYMENT.md), [asset register](docs/ASSETS.md) and [private launch checklist](docs/LAUNCH-CHECKLIST.md).
 
 ```sh
+npm run launch:check
 docker build -t purple-spider .
-docker run --rm -p 8080:8080 purple-spider
+docker run --rm -p 3000:3000 purple-spider
 ```
 
-GitHub Actions checks the build, container health and SPA routing on pushes and pull requests.
+The image builds without secrets and runs as a non-root user. It hosts only the website, not Appwrite. The health endpoint confirms liveness, not backend readiness. Configure a trusted proxy and shared Appwrite limiter before enabling forms. The setup key never belongs in the image or runtime resource.
 
-References: [Appwrite web setup](https://appwrite.io/docs/quick-starts/web), [Coolify Dockerfile deployment](https://coolify.io/docs/applications/builds/dockerfile).
+Implementation, isolated testing and deployment are distinct. Live Appwrite compatibility, private-row permissions and production proxy behaviour require the configured isolated project and owner inputs listed in the launch checklist. No live deployment is implied by this repository.

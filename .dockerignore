@@ -5,3 +5,10 @@ dist
 .env
 .env.*
 *.log
+.next
+.qa
+test-results
+playwright-report
+coverage
+*.tsbuildinfo
+docs

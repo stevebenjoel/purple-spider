@@ -7,3 +7,10 @@ dist/
 *.log
 .DS_Store
 .vscode/
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.qa/
