@@ -1,6 +1,6 @@
 # Asset register
 
-All photography is downloaded locally from Pexels, with responsive image optimisation through Next.js. Source files are resized to 1,800 pixels wide and JPEG-compressed; no AI-generated imagery is used. Stock images illustrate business areas and do not represent Purple Spider facilities, assets, aircraft or staff. Captions and the footer disclose this distinction.
+All photography is downloaded locally from Pexels, with responsive image optimisation through Next.js. Source files are resized to 1,800 pixels wide and JPEG-compressed; no AI-generated imagery is used. Stock images illustrate business areas and do not represent Purple Spider facilities, assets, aircraft or staff. Image captions identify illustrative photography.
 
 ## Free stock photography
 

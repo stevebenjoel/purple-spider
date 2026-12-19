@@ -79,10 +79,6 @@ export function Footer() {
         <a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a>
       )}
       {site.contact.address && <p>{site.contact.address}</p>}
-      <p className="stock-disclosure">
-        Photography illustrates our areas of focus. It does not represent
-        company-owned facilities, aircraft, vehicles or staff.
-      </p>
       <div className="footer-bottom">
         <p>
           Purple Spider Conglomerate • Purple Spider Company Limited, Nigeria

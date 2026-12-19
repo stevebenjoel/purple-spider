@@ -1283,12 +1283,6 @@ textarea:focus-visible,
   border: 1px solid var(--line);
   border-radius: 6px;
 }
-.stock-disclosure {
-  font-size: 0.875rem;
-  color: #c8bdd1;
-  max-width: 750px;
-  margin-top: 3rem;
-}
 .footer-bottom {
   font-size: 0.875rem;
   margin-top: 1.5rem;
