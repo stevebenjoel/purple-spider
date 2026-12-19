@@ -28,9 +28,15 @@ npm run test:browser
 - `src/server`: configuration, Appwrite adapter, durable submission/idempotency, distributed limiter and schema definitions.
 - `scripts`: idempotent setup, limiter cleanup, private configuration check and opt-in isolated live verification.
 - `tests`: schema/service/editorial regression tests and browser/accessibility coverage.
-- `public`: original SVG scenes and locally hosted licensed fonts. No private launch notes live here.
+- `public`: locally hosted Pexels photography, original SVG assets and licensed fonts. Photo sources and free commercial-use terms are recorded in the asset register. No private launch notes live here.
 
 The website is server rendered with per-request CSP nonces; marketing pages require no Appwrite call. Public environment values and secrets are not compiled into browser bundles. Runtime `SITE_URL` controls canonical URLs; indexing is off unless explicitly enabled. Notifications, analytics, payments, accounts and a public dashboard are deliberately absent.
+
+## UI and local preview
+
+The photography-led layout uses a purple homepage, equally weighted fleet and estate journeys, individual project imagery, breadcrumbs, section shortcuts and accessible enquiry panels. Stock photographs are illustrative; they do not imply company ownership or staff affiliation. Images are served locally through responsive Next.js optimisation.
+
+Run `npm run build` followed by `npm run start` to preview the production website at `http://localhost:3000`. Stop the existing preview before rebuilding. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`. The development preview is available with `npm run dev`.
 
 ## Backend and hosting
 

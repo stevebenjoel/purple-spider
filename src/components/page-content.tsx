@@ -27,26 +27,80 @@ export function Actions({
     </div>
   );
 }
+const photographs = {
+  fleet: {
+    src: '/images/fleet-road.jpg',
+    alt: 'A commercial truck travelling along a road at dusk',
+  },
+  estate: {
+    src: '/images/estate.jpg',
+    alt: 'A contemporary home illuminated at dusk',
+  },
+  community: {
+    src: '/images/estate-community.jpg',
+    alt: 'Aerial view of a landscaped residential community',
+  },
+  aviation: {
+    src: '/images/aviation.jpg',
+    alt: 'A private aircraft on the ground at sunset',
+  },
+  rice: {
+    src: '/images/rice.jpg',
+    alt: 'A hand holding mature golden rice grains before harvest',
+  },
+  partnership: {
+    src: '/images/partnership.jpg',
+    alt: 'Engineers discussing construction plans in Abuja',
+  },
+  lagos: {
+    src: '/images/lagos.jpg',
+    alt: 'The Lagos waterfront skyline at sunset',
+  },
+};
+type PhotoName = keyof typeof photographs;
+function Photo({
+  name,
+  priority = false,
+}: {
+  name: PhotoName;
+  priority?: boolean;
+}) {
+  return (
+    <Image
+      src={photographs[name].src}
+      alt={photographs[name].alt}
+      width={1200}
+      height={900}
+      priority={priority}
+      sizes="(max-width: 600px) 100vw, (max-width: 900px) 90vw, 50vw"
+      className={`stock-photo photo-${name}`}
+    />
+  );
+}
+const projectPhotos: PhotoName[] = ['fleet', 'community', 'aviation', 'rice'];
+const pagePhotos: Record<string, PhotoName> = {
+  '/projects': 'partnership',
+  '/energy': 'community',
+  '/energy/fleets': 'fleet',
+  '/energy/estates': 'estate',
+  '/aviation-concierge': 'aviation',
+  '/rice-mill': 'rice',
+  '/businesses': 'lagos',
+  '/about': 'lagos',
+  '/partnerships': 'partnership',
+};
+function sectionId(page: PageContent, index: number) {
+  return page.path === '/businesses'
+    ? sectors[index].slug
+    : `section-${index + 1}`;
+}
 function ProjectGrid({ all = false }: { all?: boolean }) {
   return (
     <div className="project-grid">
       {projects.slice(0, all ? 4 : 2).map((p, i) => (
         <article className="project" key={p.href}>
           <div className={`project-art project-art-${i}`}>
-            <Image
-              src={
-                i < 2 ? `/${i === 0 ? 'fleet' : 'estate'}.svg` : '/network.svg'
-              }
-              alt={
-                i === 0
-                  ? 'Original illustration of a commercial fleet at dusk'
-                  : i === 1
-                    ? 'Original illustration of residential homes at dusk'
-                    : 'Original geometric network illustration'
-              }
-              width={800}
-              height={420}
-            />
+            <Photo name={projectPhotos[i]} />
           </div>
           <div className="project-body">
             <p className="eyebrow">{p.division}</p>
@@ -89,10 +143,32 @@ export function PageView({
   );
   return (
     <>
-      <section className={home ? 'hero' : 'page-hero'}>
+      <section
+        className={
+          home
+            ? 'hero'
+            : `page-hero ${pagePhotos[page.path] ? 'photo-hero' : 'text-hero'}`
+        }
+      >
+        {!home && (
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{page.label}</span>
+          </nav>
+        )}
         <div className="hero-copy">
           <p className="eyebrow">{page.eyebrow}</p>
-          <h1>{page.title}</h1>
+          <h1>
+            {home ? (
+              <>
+                Powering fleets. <br />
+                <span>Energising estates.</span>
+              </>
+            ) : (
+              page.title
+            )}
+          </h1>
           <p className="lead">{page.intro}</p>
           {home || page.path === '/energy' ? (
             <Actions items={energyActions} />
@@ -120,31 +196,45 @@ export function PageView({
             </div>
           )}
         </div>
-        {home && (
+        {home ? (
           <figure className="hero-media">
             <div className="paired-scene">
-              <Image
-                priority
-                src="/fleet.svg"
-                alt="Illustration of commercial vehicles on a Nigerian fleet route at dusk"
-                width={800}
-                height={420}
-              />
-              <Image
-                priority
-                src="/estate.svg"
-                alt="Illustration of a modern Nigerian residential estate at dusk"
-                width={800}
-                height={420}
-              />
+              <Link href="/energy/fleets" className="scene">
+                <Photo name="fleet" priority />
+                <span>
+                  On the move<small>Fleet CNG</small>
+                </span>
+              </Link>
+              <Link href="/energy/estates" className="scene">
+                <Photo name="estate" priority />
+                <span>
+                  At home<small>Estate energy</small>
+                </span>
+              </Link>
             </div>
             <figcaption>
-              Two applications. One connected energy story.{' '}
-              <span>Original illustrations, not company facilities.</span>
+              Two applications. One connected energy story.
             </figcaption>
           </figure>
-        )}
+        ) : pagePhotos[page.path] ? (
+          <figure className="page-photo">
+            <Photo name={pagePhotos[page.path]} priority />
+            <figcaption>Illustrative stock photography</figcaption>
+          </figure>
+        ) : null}
       </section>
+      {!home && page.sections.length > 0 && (
+        <nav className="page-index" aria-label="On this page">
+          <span>On this page</span>
+          {page.sections.map((section, i) => (
+            <Link key={section.title} href={`#${sectionId(page, i)}`}>
+              {section.title.replace(/\.$/, '')}
+            </Link>
+          ))}
+          {page.faqs && <Link href="#questions">Questions</Link>}
+          {page.form && <Link href="#enquiry">Enquire</Link>}
+        </nav>
+      )}
       {showProjects && (
         <section className="section">
           <div className="section-heading">
@@ -183,14 +273,24 @@ export function PageView({
               </p>
             </div>
             <div className="beyond-links">
-              {projects.slice(2).map((p) => (
+              {projects.slice(2).map((p, i) => (
                 <article key={p.href}>
-                  <p className="eyebrow">{p.division}</p>
-                  <h3>
-                    <Link href={p.href}>{p.title}</Link>
-                  </h3>
-                  <p>{p.summary}</p>
-                  <Link href={p.href}>Discover the project</Link>
+                  <Link
+                    className="beyond-photo"
+                    href={p.href}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <Photo name={i === 0 ? 'aviation' : 'rice'} />
+                  </Link>
+                  <div className="beyond-copy">
+                    <p className="eyebrow">{p.division}</p>
+                    <h3>
+                      <Link href={p.href}>{p.title}</Link>
+                    </h3>
+                    <p>{p.summary}</p>
+                    <Link href={p.href}>Discover the project</Link>
+                  </div>
                 </article>
               ))}
             </div>
@@ -226,7 +326,7 @@ export function PageView({
             <section
               className="editorial section"
               key={s.title}
-              id={page.path === '/businesses' ? sectors[i]?.slug : undefined}
+              id={sectionId(page, i)}
             >
               <h2>{s.title}</h2>
               <div>
@@ -248,7 +348,7 @@ export function PageView({
         </div>
       )}
       {page.faqs && (
-        <section className="section faq">
+        <section className="section faq" id="questions">
           <div>
             <p className="eyebrow">A useful starting point</p>
             <h2>{page.form === 'fleet' ? 'Fleet' : 'Estate'} questions</h2>
@@ -274,19 +374,27 @@ export function PageView({
       )}
       {home && (
         <section className="partnership-banner">
-          <p className="eyebrow">Build the connection</p>
-          <h2>
-            Where does your
-            <br />
-            expertise fit?
-          </h2>
-          <p>
-            For site owners, suppliers, engineers, developers and commercial
-            partners. Bring your perspective to the conversation.
-          </p>
-          <Actions
-            items={[{ label: 'Partner with us', href: '/partnerships' }]}
-          />
+          <figure>
+            <Photo name="partnership" />
+            <figcaption>
+              Illustrative stock photograph, not Purple Spider staff.
+            </figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow">Build the connection</p>
+            <h2>
+              Where does your
+              <br />
+              expertise fit?
+            </h2>
+            <p>
+              For site owners, suppliers, engineers, developers and commercial
+              partners. Bring your perspective to the conversation.
+            </p>
+            <Actions
+              items={[{ label: 'Partner with us', href: '/partnerships' }]}
+            />
+          </div>
         </section>
       )}
     </>

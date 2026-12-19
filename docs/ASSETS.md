@@ -1,12 +1,28 @@
 # Asset register
 
-| Asset                | Source / rights                                              | Purpose and replacement                                                                                                                                       |
-| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| public/fleet.svg     | Original SVG authored for this project; no external source   | Commercial fleet at dusk. Illustrative, not a company-owned facility. Replace with a licensed image of equivalent framing, 800×420 or larger.                 |
-| public/estate.svg    | Original SVG authored for this project; no external source   | Residential estate at dusk. Illustrative, not a company-owned facility. Replace at the same aspect ratio.                                                     |
-| public/network.svg   | Original geometric composition                               | Connections motif for secondary projects; does not depict aircraft, inventory or facility ownership.                                                          |
-| Wordmark component   | Original typography and geometric network drawing            | No spider photograph, copied logo, endorsement or badge.                                                                                                      |
-| public/social.svg    | Original vector social design source                         | Companion design; actual social metadata uses the generated PNG at /opengraph-image.                                                                          |
-| public/fonts/*.woff2 | Manrope via @fontsource/manrope 5.3.2; SIL Open Font License | Locally served 400/600/800 Latin weights. Licence copied as public/fonts/OFL.txt. No remote requests. System fallback supports additional Unicode characters. |
+All photography is downloaded locally from Pexels, with responsive image optimisation through Next.js. Source files are resized to 1,800 pixels wide and JPEG-compressed; no AI-generated imagery is used. Stock images illustrate business areas and do not represent Purple Spider facilities, assets, aircraft or staff. Captions and the footer disclose this distinction.
 
-All website images are local and have reserved dimensions. For new photography, record creator, licence, permitted uses and company approval here before replacement. Keep captions honest about whether a scene depicts company facilities. The font package can be updated only with its accompanying licence retained.
+## Free stock photography
+
+Verified 19 December 2026. The [Pexels licence](https://www.pexels.com/license/) permits free commercial website use and modification without mandatory attribution. It does not permit implied endorsement, resale of unaltered photographs, or use as a trademark. The credits below preserve provenance. No stock image is used as the company logo.
+
+| Local file                           | Photographer and source                                                                                                                          | Use                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `public/images/fleet-road.jpg`       | [Sergei Skrynnik — white truck on the road](https://www.pexels.com/photo/photo-of-a-white-truck-on-the-road-11053644/)                           | Fleet hero and project imagery; illustrates transport, not a CNG-powered vehicle or a Nigerian operating route. |
+| `public/images/estate.jpg`           | [Gustavo Galeano Maz — exterior of a modern villa](https://www.pexels.com/photo/exterior-of-a-modern-villa-13752348/)                            | Estate energy hero; illustrative residential power needs.                                                       |
+| `public/images/estate-community.jpg` | [Tom Fisk — aerial residential area](https://www.pexels.com/photo/aerial-view-of-residential-area-7339343/)                                      | Community and estate planning; photographed in Indonesia, not presented as a Nigerian company project.          |
+| `public/images/aviation.jpg`         | [Joerg Mangelsen — private jet at sunset](https://www.pexels.com/photo/private-jet-at-sunset-on-runway-28772726/)                                | Aviation concierge; no aircraft ownership or operator affiliation implied.                                      |
+| `public/images/rice.jpg`             | [Pixabay — rice grain](https://www.pexels.com/photo/rice-grain-164504/)                                                                          | Rice supply and harvest imagery; no mill ownership claim.                                                       |
+| `public/images/partnership.jpg`      | [Harrun Muhammad — engineers discussing construction plans](https://www.pexels.com/photo/team-of-engineers-discuss-construction-plans-37198884/) | Partnerships and project overview; stock subjects in Abuja, not company staff or endorsers.                     |
+| `public/images/lagos.jpg`            | [FERA — Lagos skyline at sunset](https://www.pexels.com/photo/skyline-of-lagos-at-sunset-captured-from-water-36602313/)                          | Nigerian context for about and business pages; not an office-location claim.                                    |
+
+## Original assets and typography
+
+| Asset                                                         | Source / rights                                              | Purpose                                                                                |
+| ------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `public/fleet.svg`, `public/estate.svg`, `public/network.svg` | Original illustrations authored for this project             | Retained illustration source assets; photography is used in the current page layouts.  |
+| Wordmark component                                            | Original typography and geometric network drawing            | Brand mark; no copied logo, endorsement or badge.                                      |
+| `public/social.svg`                                           | Original vector social design source                         | Companion design; actual social metadata uses the generated PNG at `/opengraph-image`. |
+| `public/fonts/*.woff2`                                        | Manrope via @fontsource/manrope 5.3.2; SIL Open Font License | Local 400/600/800 Latin weights. Licence retained in `public/fonts/OFL.txt`.           |
+
+Before replacing an image, verify its licence, record the creator and source here, and ensure its caption does not misrepresent ownership, location, staff membership or endorsement. Keep image alt text descriptive of the actual photograph.

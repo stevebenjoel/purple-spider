@@ -99,6 +99,24 @@ test('every page loads, has one h1, unique metadata and valid links', async ({
     const response = await page.goto(route.path);
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
+    for (const href of await page
+      .locator('.page-index a')
+      .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')!))) {
+      await expect(page.locator(href)).toHaveCount(1);
+    }
+    const heroImages = page.locator('.hero img, .page-photo img');
+    for (const image of await heroImages.all()) {
+      await expect(image).toBeVisible();
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (node) =>
+              (node as HTMLImageElement).complete &&
+              (node as HTMLImageElement).naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+    }
     const title = await page.title();
     expect(titles.has(title)).toBe(false);
     titles.add(title);
