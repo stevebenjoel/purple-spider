@@ -1,6 +1,12 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { categories, pages, sectors, site, type Category } from '@/lib/content';
+import {
+  categories,
+  pages,
+  partnershipSectors,
+  site,
+  type Category,
+} from '@/lib/content';
 import { PageView } from '@/components/page-content';
 type Props = {
   params: Promise<{ slug?: string[] }>;
@@ -14,8 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return { title: 'Page not found' };
   const url = process.env.SITE_URL;
   return {
-    title:
-      page.path === '/'
+    title: page.seoTitle
+      ? { absolute: page.seoTitle }
+      : page.path === '/'
         ? { absolute: `${site.name} | ${page.title}` }
         : page.label,
     ...(url ? { metadataBase: new URL(url) } : {}),
@@ -23,12 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: url ? { canonical: new URL(page.path, url).href } : undefined,
     twitter: {
       card: 'summary_large_image',
-      title: page.title,
+      title: page.seoTitle ?? page.title,
       description: page.description,
       images: ['/opengraph-image'],
     },
     openGraph: {
-      title: page.title,
+      title: page.seoTitle ?? page.title,
       description: page.description,
       type: 'website',
       locale: 'en_NG',
@@ -56,7 +63,7 @@ export default async function Page({ params, searchParams }: Props) {
       : undefined;
   const sector =
     typeof query.sector === 'string' &&
-    sectors.some((s) => s.slug === query.sector)
+    partnershipSectors.some((slug) => slug === query.sector)
       ? query.sector
       : undefined;
   return (

@@ -10,10 +10,9 @@ function fieldSchema(field: Field): z.ZodType {
       .union([z.enum(field.options as [string, ...string[]]), z.literal('')])
       .optional();
   if (field.kind === 'number') {
-    let number = z
-      .number()
-      .positive()
-      .max(field.max ?? 10000000);
+    let number = (
+      field.allowZero ? z.number().nonnegative() : z.number().positive()
+    ).max(field.max ?? 10000000);
     if (field.integer) number = number.int();
     return z.preprocess(
       (v) =>

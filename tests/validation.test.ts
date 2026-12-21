@@ -4,6 +4,31 @@ import { fields } from '../src/lib/fields';
 import { enquirySchema } from '../src/lib/validation';
 import { payload } from './helpers';
 describe('all nine strict enquiry schemas', () => {
+  it('supports the expanded optional estate details without accepting negative occupancy', () => {
+    expect(
+      enquirySchema.safeParse({
+        ...payload('estate'),
+        details: { occupiedHomes: 0, estateUnits: 24 },
+      }).success,
+    ).toBe(true);
+    expect(
+      enquirySchema.safeParse({
+        ...payload('estate'),
+        details: { occupiedHomes: -1 },
+      }).success,
+    ).toBe(false);
+  });
+  it.each(['minerals', 'trade', 'ventures', 'agriculture', 'aviation'])(
+    'accepts the supplied partnership sector %s',
+    (sector) => {
+      expect(
+        enquirySchema.safeParse({
+          ...payload('partnership'),
+          details: { sector },
+        }).success,
+      ).toBe(true);
+    },
+  );
   for (const category of categories) {
     it(`accepts short first contact for ${category}`, () =>
       expect(enquirySchema.parse(payload(category)).name).toBe('Adé Test'));

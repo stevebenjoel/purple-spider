@@ -5,8 +5,36 @@ import {
   sectors,
   energyActions,
   site,
+  partnershipSectors,
 } from '../src/lib/content';
 describe('approved copy regression', () => {
+  it('retains the expanded sections on their parent routes', () => {
+    for (const [path, anchor] of [
+      ['/energy/fleets', 'assessment'],
+      ['/energy/estates', 'assessment'],
+      ['/aviation-concierge', 'questions'],
+      ['/rice-mill', 'trade'],
+      ['/businesses', 'sectors'],
+    ]) {
+      expect(
+        pages
+          .find((p) => p.path === path)
+          ?.sections.some((s) => s.id === anchor),
+      ).toBe(true);
+    }
+    expect(
+      pages.find((p) => p.path === '/aviation-concierge')?.faqs,
+    ).toHaveLength(4);
+    expect(pages.find((p) => p.path === '/rice-mill')?.faqs).toHaveLength(3);
+    expect(JSON.stringify(pages)).not.toMatch(
+      /Draft for review|Private editorial checklist|Publication checks|privacy notice requires completion/i,
+    );
+  });
+  it('allows every supplied partnership link sector', () => {
+    for (const match of JSON.stringify(pages).matchAll(/sector=([a-z-]+)/g)) {
+      expect(partnershipSectors).toContain(match[1]);
+    }
+  });
   it('retains all required pages and seven sectors', () => {
     expect(pages).toHaveLength(12);
     expect(sectors).toHaveLength(7);

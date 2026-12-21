@@ -1,21 +1,20 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { navigation, site } from '@/lib/content';
 import { NavMenu } from './nav-menu';
-export function Wordmark() {
+export function Wordmark({ dark = false }: { dark?: boolean }) {
   return (
-    <span className="wordmark">
-      <svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40">
-        <path
-          d="M22 3 40 13v19L22 42 4 32V13Z M22 3v39M4 13l36 19M40 13 4 32"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-        />
-        <circle cx="22" cy="22" r="6" fill="currentColor" />
-      </svg>
-      <span>
-        PURPLE SPIDER<small>CONGLOMERATE</small>
-      </span>
+    <span
+      className={`wordmark supplied-logo ${dark ? 'supplied-logo-dark' : ''}`}
+    >
+      <Image
+        src={`/brand/purple-spider-${dark ? 'dark' : 'light'}.jpeg`}
+        alt="PurpleSpider Company Limited"
+        width={595}
+        height={240}
+        sizes={dark ? '300px' : '210px'}
+        priority={!dark}
+      />
     </span>
   );
 }
@@ -57,11 +56,11 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-top">
         <div>
-          <Wordmark />
+          <Wordmark dark />
           <p>
-            Energy. Mobility. Industry.
+            Powering fleets.
             <br />
-            Connected by purpose.
+            Energising estates.
           </p>
         </div>
         <nav aria-label="Footer navigation">

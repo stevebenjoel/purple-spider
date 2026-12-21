@@ -7,10 +7,10 @@ test('inline validation, preserved entries and pending submission', async ({
   page,
 }) => {
   await page.goto('/contact?type=general');
-  await page.getByLabel('Name *', { exact: true }).fill('Synthetic Test');
-  await page.getByLabel('Email *', { exact: true }).fill('invalid');
+  await page.getByLabel('Full name *', { exact: true }).fill('Synthetic Test');
+  await page.getByLabel('Email address *', { exact: true }).fill('invalid');
   await page
-    .getByLabel('Your request *', { exact: true })
+    .getByLabel('Message *', { exact: true })
     .fill('Synthetic request for validation and pending state.');
   await page.locator('#privacyAcknowledged').check();
   let attempts = 0;
@@ -165,12 +165,14 @@ for (const type of ['fleet', 'estate'])
     await expect(page.locator('#category')).toHaveValue(type);
     await page.reload();
     await expect(page.locator('#category')).toHaveValue(type);
-    await page.getByLabel('Name *', { exact: true }).fill('Synthetic Tester');
     await page
-      .getByLabel('Email *', { exact: true })
+      .getByLabel('Full name *', { exact: true })
+      .fill('Synthetic Tester');
+    await page
+      .getByLabel('Email address *', { exact: true })
       .fill('synthetic@example.invalid');
     await page
-      .getByLabel('Your request *', { exact: true })
+      .getByLabel('Message *', { exact: true })
       .fill('Synthetic enquiry for automated browser verification.');
     await page.locator('#privacyAcknowledged').check();
     let calls = 0;
@@ -214,12 +216,12 @@ test('aviation default privacy and disclosure beside form', async ({
     page.getByRole('complementary', { name: 'Aviation enquiry information' }),
   ).toContainText('Authorised air operators');
   await expect(page.locator('[name="details.sharingOptIn"]')).not.toBeChecked();
-  await page.getByLabel('Name *', { exact: true }).fill('Synthetic Test');
+  await page.getByLabel('Full name *', { exact: true }).fill('Synthetic Test');
   await page
-    .getByLabel('Email *', { exact: true })
+    .getByLabel('Email address *', { exact: true })
     .fill('synthetic@example.invalid');
   await page
-    .getByLabel('Your request *', { exact: true })
+    .getByLabel('Message *', { exact: true })
     .fill('Synthetic aviation coordination enquiry only.');
   await page.locator('#privacyAcknowledged').check();
   await page.route('**/api/enquiries', (route) =>
@@ -240,7 +242,7 @@ test('rice categories, sector selection and stale field removal', async ({
   await page.goto('/rice-mill');
   for (const [label, type] of [
     ['Discuss paddy supply', 'paddy'],
-    ['Send a bulk rice enquiry', 'rice-buyer'],
+    ['Enquire about bulk rice', 'rice-buyer'],
     ['Discuss institutional supply', 'institutional'],
   ]) {
     await page.getByRole('link', { name: label, exact: true }).click();
@@ -308,3 +310,65 @@ for (const route of [
       .analyze();
     expect(result.violations).toEqual([]);
   });
+
+test('supplied logos, expanded continuations and partnership links', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('.site-header img')).toHaveAttribute(
+    'alt',
+    'PurpleSpider Company Limited',
+  );
+  await page
+    .locator('.site-header img')
+    .evaluate((image) => (image as HTMLImageElement).decode());
+  await page.locator('.site-footer').scrollIntoViewIfNeeded();
+  await page
+    .locator('.site-footer img')
+    .evaluate((image) => (image as HTMLImageElement).decode());
+  await expect(page.locator('body')).not.toContainText(
+    'Photography illustrates our areas of focus',
+  );
+  for (const [route, anchor] of [
+    ['/energy/fleets', 'assessment'],
+    ['/energy/estates', 'assessment'],
+    ['/aviation-concierge', 'questions'],
+    ['/rice-mill', 'trade'],
+    ['/businesses', 'sectors'],
+  ]) {
+    await page.goto(`${route}#${anchor}`);
+    await expect(page.locator(`#${anchor}`)).toHaveCount(1);
+  }
+  await page.goto('/partnerships');
+  await page
+    .getByRole('link', {
+      name: 'Discuss an agribusiness partnership',
+      exact: true,
+    })
+    .click();
+  await expect(page.locator('[name="details.sector"]')).toHaveValue(
+    'agriculture',
+  );
+  await expect(
+    page.locator('[name="details.sector"] option:checked'),
+  ).toHaveText('Agriculture and food distribution');
+  await page.goto('/businesses');
+  await page
+    .getByRole('link', { name: 'Discuss a minerals project', exact: true })
+    .click();
+  await expect(page.locator('[name="details.sector"]')).toHaveValue('minerals');
+  await page.goto('/contact');
+  await page
+    .getByText('Find the right enquiry category', { exact: true })
+    .click();
+  await page
+    .locator('.contact-guide')
+    .getByRole('link', { name: 'Estate electricity', exact: true })
+    .click();
+  await expect(page.locator('#category')).toHaveValue('estate');
+  await page.locator('.optional-details summary').click();
+  await expect(page.locator('[name="details.occupiedHomes"]')).toHaveAttribute(
+    'min',
+    '0',
+  );
+});

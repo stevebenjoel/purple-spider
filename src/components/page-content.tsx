@@ -90,11 +90,53 @@ const pagePhotos: Record<string, PhotoName> = {
   '/partnerships': 'partnership',
 };
 function sectionId(page: PageContent, index: number) {
-  return page.path === '/businesses'
-    ? sectors[index].slug
-    : `section-${index + 1}`;
+  return page.sections[index].id ?? `section-${index + 1}`;
 }
-function ProjectGrid({ all = false }: { all?: boolean }) {
+function Paragraphs({ text }: { text: string }) {
+  return text
+    .split('\n\n')
+    .filter(Boolean)
+    .map((paragraph, i) => <p key={i}>{paragraph}</p>);
+}
+function EditorialSections({ page }: { page: PageContent }) {
+  return (
+    <div
+      className={`editorial-sections ${page.path === '/privacy' ? 'privacy-content' : ''}`}
+    >
+      {page.sections.map((s, i) => (
+        <section
+          className="editorial section"
+          key={s.title}
+          id={sectionId(page, i)}
+        >
+          <h2>{s.title}</h2>
+          <div>
+            <Paragraphs text={s.text} />
+            {s.items && (
+              <div className="editorial-items">
+                {s.items.map((item) => (
+                  <article key={item.title}>
+                    <h3>{item.title}</h3>
+                    <Paragraphs text={item.text} />
+                    {item.actions && <Actions items={item.actions} />}
+                  </article>
+                ))}
+              </div>
+            )}
+            {s.actions && <Actions items={s.actions} />}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+function ProjectGrid({
+  all = false,
+  homePage,
+}: {
+  all?: boolean;
+  homePage?: PageContent;
+}) {
   return (
     <div className="project-grid">
       {projects.slice(0, all ? 4 : 2).map((p, i) => (
@@ -105,20 +147,18 @@ function ProjectGrid({ all = false }: { all?: boolean }) {
           <div className="project-body">
             <p className="eyebrow">{p.division}</p>
             <h3>
-              <Link href={p.href}>{p.title}</Link>
+              <Link href={p.href}>
+                {homePage?.sections[i]?.title ?? p.title}
+              </Link>
             </h3>
-            <p>{p.summary}</p>
+            <p>{homePage?.sections[i]?.text ?? p.summary}</p>
             <p className="audience">{p.audience}</p>
             <div className="text-actions">
-              <Link href={p.href}>
-                Explore{' '}
-                {i === 0
-                  ? 'fleet CNG'
-                  : i === 1
-                    ? 'estate energy'
-                    : 'the project'}
-              </Link>
-              <Link href={`/contact?type=${p.type}`}>Start an enquiry</Link>
+              {(homePage?.sections[i]?.actions ?? p.actions).map((a) => (
+                <Link key={a.href} href={a.href}>
+                  {a.label}
+                </Link>
+              ))}
             </div>
           </div>
         </article>
@@ -172,6 +212,8 @@ export function PageView({
           <p className="lead">{page.intro}</p>
           {home || page.path === '/energy' ? (
             <Actions items={energyActions} />
+          ) : page.heroActions?.length ? (
+            <Actions items={page.heroActions} />
           ) : page.form && page.path !== '/contact' ? (
             <Actions
               items={[
@@ -227,7 +269,7 @@ export function PageView({
           </figure>
         ) : null}
       </section>
-      {!home && page.sections.length > 0 && (
+      {!home && page.path !== '/contact' && page.sections.length > 0 && (
         <nav className="page-index" aria-label="On this page">
           <span>On this page</span>
           {page.sections.map((section, i) => (
@@ -235,7 +277,9 @@ export function PageView({
               {section.title.replace(/\.$/, '')}
             </Link>
           ))}
-          {page.faqs && <Link href="#questions">Questions</Link>}
+          {page.faqs && (
+            <Link href={`#${page.faqAnchor ?? 'questions'}`}>Questions</Link>
+          )}
           {page.form && <Link href="#enquiry">Enquire</Link>}
         </nav>
       )}
@@ -253,6 +297,7 @@ export function PageView({
           </div>
           <ProjectGrid
             all={page.path === '/projects' || page.path === '/businesses'}
+            homePage={home ? page : undefined}
           />
           <p className="caption">
             Illustrative scenes; no specific facility or operating location is
@@ -270,11 +315,7 @@ export function PageView({
                 <br />
                 Connecting supply.
               </h2>
-              <p>
-                Our work also connects travellers with compatible journeys and
-                brings rice growers, processors and buyers into the same supply
-                chain.
-              </p>
+              <p>{page.sections[2].text}</p>
             </div>
             <div className="beyond-links">
               {projects.slice(2).map((p, i) => (
@@ -293,7 +334,10 @@ export function PageView({
                       <Link href={p.href}>{p.title}</Link>
                     </h3>
                     <p>{p.summary}</p>
-                    <Link href={p.href}>Discover the project</Link>
+                    <Link href={p.href}>
+                      {page.sections[2].actions?.[i]?.label ??
+                        'Discover the project'}
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -322,53 +366,36 @@ export function PageView({
           </section>
         </>
       )}
-      {page.sections.length > 0 && (
-        <div
-          className={`editorial-sections ${page.path === '/privacy' ? 'privacy-content' : ''}`}
-        >
-          {page.sections.map((s, i) => (
-            <section
-              className="editorial section"
-              key={s.title}
-              id={sectionId(page, i)}
-            >
-              <h2>{s.title}</h2>
-              <div>
-                <p>{s.text}</p>
-                {s.items && (
-                  <div className="editorial-items">
-                    {s.items.map((item) => (
-                      <article key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{item.text}</p>
-                      </article>
-                    ))}
-                  </div>
-                )}
-                {s.actions && <Actions items={s.actions} />}
-              </div>
-            </section>
-          ))}
-        </div>
-      )}
+      {!home &&
+        page.sections.length > 0 &&
+        (page.path === '/contact' ? (
+          <details className="contact-guide">
+            <summary>Find the right enquiry category</summary>
+            <EditorialSections page={page} />
+          </details>
+        ) : (
+          <EditorialSections page={page} />
+        ))}
       {page.faqs && (
-        <section className="section faq" id="questions">
+        <section className="section faq" id={page.faqAnchor ?? 'questions'}>
           <div>
             <p className="eyebrow">A useful starting point</p>
-            <h2>{page.form === 'fleet' ? 'Fleet' : 'Estate'} questions</h2>
+            <h2>{page.faqTitle ?? 'Useful questions'}</h2>
           </div>
           <div>
             {page.faqs.map((f) => (
               <details key={f.question}>
                 <summary>{f.question}</summary>
-                <p>{f.answer}</p>
+                <Paragraphs text={f.answer} />
               </details>
             ))}
+            {page.faqActions && <Actions items={page.faqActions} />}
           </div>
         </section>
       )}
       {page.form && (
         <EnquiryForm
+          key={`${category ?? page.form}-${sector ?? ''}-${focus ?? ''}`}
           initialCategory={category ?? page.form}
           initialSector={sector}
           initialFocus={focus}
@@ -386,18 +413,9 @@ export function PageView({
           </figure>
           <div>
             <p className="eyebrow">Build the connection</p>
-            <h2>
-              Where does your
-              <br />
-              expertise fit?
-            </h2>
-            <p>
-              For site owners, suppliers, engineers, developers and commercial
-              partners. Bring your perspective to the conversation.
-            </p>
-            <Actions
-              items={[{ label: 'Partner with us', href: '/partnerships' }]}
-            />
+            <h2>{page.sections[3].title}</h2>
+            <p>{page.sections[3].text}</p>
+            <Actions items={page.sections[3].actions!} />
           </div>
         </section>
       )}

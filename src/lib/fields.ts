@@ -1,4 +1,4 @@
-import type { Category } from './content';
+import { partnershipSectors, type Category } from './content';
 export type Field = {
   key: string;
   label: string;
@@ -7,6 +7,7 @@ export type Field = {
   hint?: string;
   max?: number;
   integer?: boolean;
+  allowZero?: boolean;
 };
 export const fields: Record<Category, Field[]> = {
   fleet: [
@@ -39,6 +40,13 @@ export const fields: Record<Category, Field[]> = {
   ],
   estate: [
     { key: 'estateName', label: 'Estate name' },
+    {
+      key: 'occupiedHomes',
+      label: 'Occupied homes',
+      kind: 'number',
+      integer: true,
+      allowZero: true,
+    },
     { key: 'location', label: 'Estate location' },
     {
       key: 'developmentStage',
@@ -49,7 +57,7 @@ export const fields: Record<Category, Field[]> = {
     { key: 'applicantRole', label: 'Your role' },
     {
       key: 'estateUnits',
-      label: 'Number of households',
+      label: 'Total homes',
       kind: 'number',
       integer: true,
     },
@@ -89,6 +97,8 @@ export const fields: Record<Category, Field[]> = {
   aviation: [
     { key: 'departure', label: 'Departure city' },
     { key: 'destination', label: 'Destination city' },
+    { key: 'preferredArrival', label: 'Preferred arrival time' },
+    { key: 'flexibility', label: 'Travel flexibility' },
     {
       key: 'travelWindow',
       label: 'Travel window',
@@ -118,7 +128,14 @@ export const fields: Record<Category, Field[]> = {
     { key: 'location', label: 'Growing location' },
     { key: 'variety', label: 'Paddy variety' },
     { key: 'harvestMonth', label: 'Harvest month' },
-    { key: 'tonnes', label: 'Available tonnes', kind: 'number' },
+    { key: 'tonnes', label: 'Quantity (tonnes)', kind: 'number' },
+    {
+      key: 'availability',
+      label: 'Available or expected',
+      kind: 'select',
+      options: ['Available now', 'Expected harvest'],
+    },
+    { key: 'collectionPoints', label: 'Collection points' },
     { key: 'cooperative', label: 'Cooperative details' },
   ],
   'rice-buyer': [
@@ -128,9 +145,14 @@ export const fields: Record<Category, Field[]> = {
     { key: 'tonnes', label: 'Estimated tonnes', kind: 'number' },
     { key: 'frequency', label: 'Purchase frequency' },
     { key: 'destination', label: 'Delivery destination' },
+    { key: 'receivingHours', label: 'Receiving hours' },
   ],
   institutional: [
     { key: 'institutionType', label: 'Institution type' },
+    { key: 'specifications', label: 'Grain specifications' },
+    { key: 'bagSizes', label: 'Bag sizes (kg)' },
+    { key: 'frequency', label: 'Purchasing cycle' },
+    { key: 'destination', label: 'Delivery destination' },
     { key: 'tonnes', label: 'Expected volume (tonnes)', kind: 'number' },
     { key: 'deliveryWindows', label: 'Delivery windows' },
     { key: 'requirements', label: 'Purchasing requirements' },
@@ -140,15 +162,7 @@ export const fields: Record<Category, Field[]> = {
       key: 'sector',
       label: 'Relevant sector',
       kind: 'select',
-      options: [
-        'energy',
-        'mining',
-        'construction',
-        'property',
-        'manufacturing',
-        'logistics',
-        'investment',
-      ],
+      options: partnershipSectors,
     },
     { key: 'location', label: 'Project location' },
     { key: 'stage', label: 'Project stage' },
@@ -156,5 +170,8 @@ export const fields: Record<Category, Field[]> = {
     { key: 'resources', label: 'Resources you bring' },
     { key: 'support', label: 'Role or support requested from Purple Spider' },
   ],
-  general: [{ key: 'subject', label: 'Subject' }],
+  general: [
+    { key: 'subject', label: 'Subject' },
+    { key: 'existingReference', label: 'Existing enquiry reference' },
+  ],
 };

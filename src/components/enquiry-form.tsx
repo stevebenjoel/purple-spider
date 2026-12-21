@@ -146,8 +146,9 @@ export function EnquiryForm({
           {category === 'general' ? '' : ' enquiry'}
         </h2>
         <p>
-          No technical measurements needed to begin. Required fields are marked
-          with an asterisk.
+          Tell us what you need and where. Estimates are welcome. Leave any
+          optional field blank if you do not have the information. Required
+          fields are marked with an asterisk.
         </p>
         <p>
           Prefer to discuss another project?{' '}
@@ -183,7 +184,8 @@ export function EnquiryForm({
             <h3>Enquiry received.</h3>
             <p>{site.thanks}</p>
             <p>
-              Your reference is <strong>{reference}</strong>.
+              Your reference is <strong>{reference}</strong>. Please keep it for
+              follow-up.
             </p>
             {category === 'aviation' && <p>{site.aviationThanks}</p>}
             <button
@@ -228,8 +230,8 @@ export function EnquiryForm({
               <legend>Your details</legend>
               <div className="form-grid">
                 {[
-                  { name: 'name', label: 'Name *', auto: 'name' },
-                  { name: 'email', label: 'Email *', auto: 'email' },
+                  { name: 'name', label: 'Full name *', auto: 'name' },
+                  { name: 'email', label: 'Email address *', auto: 'email' },
                   {
                     name: 'organisation',
                     label: 'Organisation (optional)',
@@ -323,7 +325,21 @@ export function EnquiryForm({
                                 {f.options?.map((o) => (
                                   <option value={o} key={o}>
                                     {f.key === 'sector'
-                                      ? sectors.find((s) => s.slug === o)?.title
+                                      ? (sectors.find((s) => s.slug === o)
+                                          ?.title ??
+                                        (
+                                          {
+                                            minerals: 'Minerals projects',
+                                            trade:
+                                              'Manufacturing, packaging and trade',
+                                            ventures: 'Joint ventures',
+                                            agriculture:
+                                              'Agriculture and food distribution',
+                                            aviation:
+                                              'Aviation and travel coordination',
+                                          } as Record<string, string>
+                                        )[o] ??
+                                        o)
                                       : o}
                                   </option>
                                 ))}
@@ -335,9 +351,11 @@ export function EnquiryForm({
                                 maxLength={400}
                                 min={
                                   f.kind === 'number'
-                                    ? f.integer
-                                      ? 1
-                                      : 0.001
+                                    ? f.allowZero
+                                      ? 0
+                                      : f.integer
+                                        ? 1
+                                        : 0.001
                                     : undefined
                                 }
                                 max={f.max ?? 10000000}
@@ -355,7 +373,7 @@ export function EnquiryForm({
               </fieldset>
             </details>
             <div className="field">
-              <label htmlFor="message">Your request *</label>
+              <label htmlFor="message">Message *</label>
               <textarea
                 {...inputProps('message')}
                 rows={5}

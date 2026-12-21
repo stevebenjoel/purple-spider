@@ -28,5 +28,5 @@ jobs:
           curl --fail http://127.0.0.1:3001/ -o /tmp/home.html
           grep -q 'Powering fleets.' /tmp/home.html
           curl --fail http://127.0.0.1:3001/energy/estates -o /tmp/estate.html
-          grep -q 'Power for homes' /tmp/estate.html
+          grep -q 'What does your estate need to power?' /tmp/estate.html
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:3001/api/enquiries)" = 503

@@ -1,9 +1,14 @@
 import { ImageResponse } from 'next/og';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { site } from '@/lib/content';
 export const alt = site.headline;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export default function Image() {
+export default async function Image() {
+  const logo = await readFile(
+    join(process.cwd(), 'public/brand/purple-spider-light.jpeg'),
+  );
   return new ImageResponse(
     <div
       style={{
@@ -17,12 +22,18 @@ export default function Image() {
         padding: 70,
       }}
     >
-      <div style={{ fontSize: 24, letterSpacing: 4, marginBottom: 65 }}>
-        PURPLE SPIDER CONGLOMERATE
-      </div>
+      {/* ImageResponse renders an embedded image directly, without the Next.js image optimiser. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`data:image/jpeg;base64,${logo.toString('base64')}`}
+        alt="PurpleSpider Company Limited"
+        width={298}
+        height={120}
+        style={{ marginBottom: 36 }}
+      />
       <div
         style={{
-          fontSize: 76,
+          fontSize: 70,
           lineHeight: 1.15,
           display: 'flex',
           flexDirection: 'column',
@@ -31,7 +42,7 @@ export default function Image() {
         <span>Powering fleets.</span>
         <span>Energising estates.</span>
       </div>
-      <div style={{ fontSize: 26, marginTop: 55 }}>
+      <div style={{ fontSize: 26, marginTop: 36 }}>
         CNG for transport and residential power.
       </div>
     </div>,

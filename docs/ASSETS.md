@@ -25,8 +25,12 @@ Verified 19 December 2026. The [Pexels licence](https://www.pexels.com/license/)
 | Asset                                                         | Source / rights                                              | Purpose                                                                                |
 | ------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | `public/fleet.svg`, `public/estate.svg`, `public/network.svg` | Original illustrations authored for this project             | Retained illustration source assets; photography is used in the current page layouts.  |
-| Wordmark component                                            | Original typography and geometric network drawing            | Brand mark; no copied logo, endorsement or badge.                                      |
+| Previous geometric wordmark                                   | Original typography and geometric network drawing            | Retired from the live layout after the owner supplied the company logos.               |
 | `public/social.svg`                                           | Original vector social design source                         | Companion design; actual social metadata uses the generated PNG at `/opengraph-image`. |
 | `public/fonts/*.woff2`                                        | Manrope via @fontsource/manrope 5.3.2; SIL Open Font License | Local 400/600/800 Latin weights. Licence retained in `public/fonts/OFL.txt`.           |
 
 Before replacing an image, verify its licence, record the creator and source here, and ensure its caption does not misrepresent ownership, location, staff membership or endorsement. Keep image alt text descriptive of the actual photograph.
+
+## Brand assets supplied by the owner
+
+`public/brand/purple-spider-light.jpeg` and `public/brand/purple-spider-dark.jpeg` are the original logo JPEGs supplied by the company on 21 December 2026, copied without redrawing or recolouring. The light version appears in the header; the dark version appears in the footer. Their backgrounds are part of the supplied JPEGs, not transparency. These replace the original geometric wordmark in the live layout.
